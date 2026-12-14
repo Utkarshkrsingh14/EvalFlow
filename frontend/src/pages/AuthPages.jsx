@@ -11,10 +11,10 @@ export function Login() {
   const [email,setEmail]=useState(''); const [password,setPassword]=useState('');
   const [error,setError]=useState(''); const [busy,setBusy]=useState(false);
   if(user) return <Navigate to="/dashboard" replace />;
-  async function submit(e){e.preventDefault();setError('');setBusy(true);try{await login(email,password);navigate('/dashboard');}catch(err){setError(err.message);}finally{setBusy(false);}}
+  async function submit(e){e.preventDefault();setError('');setBusy(true);try{await login(email.trim(),password);navigate('/dashboard');}catch(err){setError(err.message);}finally{setBusy(false);}}
   return <AuthFrame title="Welcome back" subtitle="Sign in to continue to your workspace."><form onSubmit={submit} className="form">
-    <label>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required placeholder="you@example.com"/></label>
-    <label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} required placeholder="Your password"/></label>
+    <label>Email address<input type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} required placeholder="you@example.com"/></label>
+    <label>Password<input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required placeholder="Your password"/></label>
     {error&&<p className="error">{error}</p>}<button disabled={busy}>{busy?'Signing in…':'Sign in →'}</button>
   </form><p className="switch">New evaluator? <Link to="/register">Create an account</Link></p><p className="hint">Admin accounts are created by the secure setup script.</p></AuthFrame>;
 }
@@ -24,11 +24,11 @@ export function Register() {
   const [name,setName]=useState('');const [email,setEmail]=useState('');const [password,setPassword]=useState('');
   const [error,setError]=useState('');const [busy,setBusy]=useState(false);
   if(user)return <Navigate to="/dashboard" replace />;
-  async function submit(e){e.preventDefault();setError('');setBusy(true);try{await register(name,email,password);navigate('/dashboard');}catch(err){setError(err.message);}finally{setBusy(false);}}
+  async function submit(e){e.preventDefault();setError('');setBusy(true);try{await register(name.trim(),email.trim(),password);navigate('/dashboard');}catch(err){setError(err.message);}finally{setBusy(false);}}
   return <AuthFrame title="Create evaluator account" subtitle="Register to receive and evaluate assignments."><form onSubmit={submit} className="form">
-    <label>Full name<input value={name} onChange={e=>setName(e.target.value)} required/></label>
+    <label>Full name<input autoComplete="name" value={name} onChange={e=>setName(e.target.value)} required/></label>
     <label>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required/></label>
-    <label>Password<input type="password" minLength="8" value={password} onChange={e=>setPassword(e.target.value)} required/></label>
+    <label>Password<input type="password" autoComplete="new-password" minLength="8" value={password} onChange={e=>setPassword(e.target.value)} required/></label>
     {error&&<p className="error">{error}</p>}<button disabled={busy}>{busy?'Creating…':'Register →'}</button>
   </form><p className="switch">Already registered? <Link to="/login">Sign in</Link></p><p className="hint">Public registration creates evaluator accounts only.</p></AuthFrame>;
 }
