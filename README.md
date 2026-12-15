@@ -1,11 +1,11 @@
 
-# Internal Evaluation Management System
+# EvalFlow – Internal Evaluation Management System
 
-An Internal Evaluation Management System that helps administrators manage assignments and evaluators submit and track student evaluations through a web-based platform.
+EvalFlow is a web-based Internal Evaluation Management System that helps administrators manage assignments and evaluators submit and track student evaluations through a centralized platform.
 
 ## 1. Project Overview
 
-The Internal Evaluation Management System is designed to simplify the evaluation process.
+EvalFlow is designed to simplify and organize the internal evaluation process.
 
 It provides two types of users:
 
@@ -72,7 +72,7 @@ The Evaluator has permission to:
 ## 4. Project Folder Structure
 
 ```text
-Internal-Evaluation-Management-System/
+EvalFlow/
 │
 ├── frontend/
 │   ├── src/
@@ -97,7 +97,7 @@ Internal-Evaluation-Management-System/
 
 ## 5. Database Schema
 
-The project uses MongoDB Atlas with Mongoose.
+EvalFlow uses MongoDB Atlas with Mongoose.
 
 ### Users Collection
 
@@ -195,7 +195,7 @@ Authorization: Bearer <JWT_TOKEN>
 
 ## 7. Installation and Local Setup
 
-Follow these steps to run the project on your computer.
+Follow these steps to run EvalFlow on your computer.
 
 ### Prerequisites
 
@@ -328,7 +328,7 @@ Open the URL in your browser.
 
 ## 8. Deployment on Vercel
 
-The frontend and backend are deployed as separate Vercel projects.
+EvalFlow uses separate Vercel projects for its frontend and backend.
 
 ### Backend Deployment
 
@@ -367,7 +367,7 @@ VITE_API_URL=https://evalflow-backend.vercel.app/api
 
 ## 9. Live Deployment Links
 
-The Internal Evaluation Management System is deployed using Vercel.
+EvalFlow is deployed using Vercel.
 
 ### 1. Live Frontend Deployment Link
 
@@ -375,9 +375,7 @@ The Internal Evaluation Management System is deployed using Vercel.
 
 **Frontend URL:**
 
-
 https://eval-flow-h5glibrft-utkarshkrsingh14.vercel.app/
-
 
 The frontend provides the user interface for administrators and evaluators.
 
@@ -397,7 +395,7 @@ https://evalflow-backend.vercel.app/api/health
 
 **Database:** MongoDB Atlas
 
-The deployed backend must successfully connect to MongoDB Atlas.
+The deployed EvalFlow backend must successfully connect to MongoDB Atlas.
 
 Requirements:
 
@@ -463,7 +461,7 @@ Changes are merged into the main branch using GitHub Pull Requests.
 
 ## 13. Conclusion
 
-The Internal Evaluation Management System provides a centralized platform for managing internal assignments and evaluations.
+EvalFlow provides a centralized platform for managing internal assignments and evaluations.
 
 It simplifies assignment distribution, evaluator management, score submission, and evaluation tracking.
 
